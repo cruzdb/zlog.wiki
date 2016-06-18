@@ -33,3 +33,9 @@ This scheme may introduce a large latency to clients during the sealing process 
 Another option may be to anticipate when the objects will fill up and optimistically create a new projection and distribute this to the clients. The method of prediction may need to be based on arrival times and throughput as well as the object size and distribution of entry sizes. The crucial component here is being able to smoothly transition from one epoch to the next without all the retries that introduce latency. This means that we effectively need to pre-compute the sequence number limits for each object. Clients can collaborate on this by periodically exchanging and discovering stats. Or there could be another entity that performs monitoring.
 
 ## Applications and Use Cases
+
+* bookkeeper
+* helwig
+* pg_paxos
+* distributed sqlite
+* 
