@@ -4,7 +4,7 @@
 
 Scalability of ZLog with a variety of parameters:
 
-* Versions 1, 2, and 3
+* Backend versions 1, 2, and 3 (see below)
 * With entry sizes 128b, 1K, and 4K
 * On Jewel and upstream
 * Replication 1x and 2x
@@ -12,8 +12,24 @@ Scalability of ZLog with a variety of parameters:
 
 ## Core ZLog
 
+### Backend Versions
+
 * Version 1
+    * This is the very first (and current) implementation
+    * Performance evaluation and bug fixes
+
 * Version 2
+    * Metadata in omap/xattr, entry payload in bytestream
+    * Implemented but needs max object size bug fix ()
+
 * Version 3
+    * Same as v2 but uses an in-memory index to avoid omap
+    * Implementation hasn't started
+
+In backend versions v2 and v3 objects becomes large over time (object bytestream offset grows as entries are appended). In order to cap this size we need to start a new stripe. One way to accomplish this is to respond to a client with a `FULL` message and then this client will initiate the creation of a new, empty stripe by sealing the current epoch. All the other clients will discover this and things will proceed until another object is full.
+
+This scheme may introduce a large latency to clients during the sealing process as their writes are rejected, they update (and potentially propose) a new projection, and retry the I/O. This can be partially optimized by using a random delay aimed to cause one client to propose a successful projection, and the others to get the new projection (as opposed to also trying to propose a new projection).
+
+Another option may be to anticipate when the objects will fill up and optimistically create a new projection and distribute this to the clients. The method of prediction may need to be based on arrival times and throughput as well as the object size and distribution of entry sizes. The crucial component here is being able to smoothly transition from one epoch to the next without all the retries that introduce latency. This means that we effectively need to pre-compute the sequence number limits for each object. Clients can collaborate on this by periodically exchanging and discovering stats. Or there could be another entity that performs monitoring.
 
 ## Applications and Use Cases
