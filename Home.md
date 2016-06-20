@@ -20,7 +20,7 @@ Scalability of ZLog with a variety of parameters:
 
 * Version 2
     * Metadata in omap/xattr, entry payload in bytestream
-    * Implemented but needs max object size bug fix ()
+    * Implemented but needs max object size bug fix ([#53](../issues/53))
 
 * Version 3
     * Same as v2 but uses an in-memory index to avoid omap
