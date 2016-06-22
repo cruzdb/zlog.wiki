@@ -24,6 +24,8 @@ Fundamentally with replication of 1x scalability should be linear. In practice i
 * Version 2
     * Metadata in omap/xattr, entry payload in bytestream
     * Implemented but needs max object size bug fix ([#53](../issues/53))
+    * Fix concurrent history updates ([#54](../issues/54))
+    * Optimize single client object-full reconfiguration ([#56](../issues/56))
 
 * Version 3
     * Same as v2 but uses an in-memory index to avoid omap
