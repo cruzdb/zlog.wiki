@@ -40,6 +40,7 @@ Another option may be to anticipate when the objects will fill up and optimistic
 Interesting Problems:
 
 * Creating new stripes is hard to do efficiently. Multiple clients competing. Timing. We can do a lot within a single client process to optimize this, but client processes don't communicate so there is that.
+* Model checking (spin? tla+?)
 
 ## Applications and Use Cases
 
