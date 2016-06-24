@@ -37,6 +37,10 @@ This scheme may introduce a large latency to clients during the sealing process 
 
 Another option may be to anticipate when the objects will fill up and optimistically create a new projection and distribute this to the clients. The method of prediction may need to be based on arrival times and throughput as well as the object size and distribution of entry sizes. The crucial component here is being able to smoothly transition from one epoch to the next without all the retries that introduce latency. This means that we effectively need to pre-compute the sequence number limits for each object. Clients can collaborate on this by periodically exchanging and discovering stats. Or there could be another entity that performs monitoring.
 
+Interesting Problems:
+
+* Creating new stripes is hard to do efficiently. Multiple clients competing. Timing. We can do a lot within a single client process to optimize this, but client processes don't communicate so there is that.
+
 ## Applications and Use Cases
 
 * bookkeeper
