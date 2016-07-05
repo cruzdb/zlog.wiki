@@ -49,6 +49,7 @@ Interesting Problems:
 * adapt rqlite to run on zlog
 * zookeeper-like iterface
 * implementation of CoW tree used in hyder
+* existing partial implementation of Tango
 * ???
 
 ## Infrastructure
