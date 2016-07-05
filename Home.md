@@ -42,10 +42,23 @@ Interesting Problems:
 * Creating new stripes is hard to do efficiently. Multiple clients competing. Timing. We can do a lot within a single client process to optimize this, but client processes don't communicate so there is that.
 * Model checking (spin? tla+?)
 
-## Applications and Use Cases
+## Applications
 
-* bookkeeper
-* helwig
-* pg_paxos
-* distributed sqlite
+* bookkeeper and helwig
+* adapt pg_paxos to run on zlog
+* adapt rqlite to run on zlog
+* zookeeper-like iterface
+* implementation of CoW tree used in hyder
 * 
+
+## Infrastructure
+
+* single client append optimization (no sequencer required)
+* 
+
+## Research
+
+* tiering
+* stripe abstraction
+* other challenges associated with v2
+
