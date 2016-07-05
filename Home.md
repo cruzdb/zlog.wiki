@@ -49,12 +49,13 @@ Interesting Problems:
 * adapt rqlite to run on zlog
 * zookeeper-like iterface
 * implementation of CoW tree used in hyder
-* 
+* ???
 
 ## Infrastructure
 
 * single client append optimization (no sequencer required)
-* 
+* backend abstraction (v1, v{2,3}, rocksdb/dev-mode)
+* model checking implementation
 
 ## Research
 
