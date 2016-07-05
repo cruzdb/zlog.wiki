@@ -6,7 +6,9 @@
 # Option 1: cls_zlog v1
 
 1. Clean-up and review cls_zlog
+2. Create documentation for this
 2. Build packages for cls_zlog_client
+3. Single-client append optimization
 3. Harden the zlog backend abstraction layer
     1. default version for clz_zlog v1 backend
     2. cls_zlog v{2,3} backends
