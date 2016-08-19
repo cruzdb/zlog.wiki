@@ -1,6 +1,6 @@
 # Getting Started
 
-Check out [[Basic Operations]]
+Check out the [[Basic Operations]] page
 
 # Issue Tracking
 
