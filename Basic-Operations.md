@@ -113,7 +113,7 @@ std::cout << "appended data at: " << position << std:::endl;
 delete c; // clean-up
 ```
 
-### Asynchronous Callbacks
+## Asynchronous Callbacks
 
 Rather than waiting on the operation to complete, a callback can be specified when creating the completion object. In the following example we use an `AioState` type to keep track of the context. In the following example an asynchronous read is issued and the data read is printed to standard out in the callback handler.
 
@@ -147,12 +147,20 @@ assert(ret == 0);
 // do other stuff while I/O completes
 ```
 
+## Stream Abstraction
+
+`// work-in-progress. see src/include/zlog/stream.h`
+
 # Key-Value Storage Engine
+
+The `zlog` project provides a distributed key-value storage engine that operates on top of the log service. The engine provides basic `get`, `put`, `delete` operations as well as support for snapshots, iterators, and transactions. The database uses an MVCC scheme so queries over read-only snapshots will not affect on-going transactions.
+
+The database is created by provided a pointer to a log (see above for creating a log).
 
 ```c++
 {
   // open the database
-  auto db = DB::Open(my_log);
+  auto db = DB::Open(log);
 
   // run the optimistic transaction
   auto txn = db.BeginTransaction();
@@ -160,6 +168,8 @@ assert(ret == 0);
   txn.Commit();
 }
 ```
+
+Multiple operations may be combined in a single transaction:
 
 ```c++
 // PUT: 94, 06
@@ -169,20 +179,25 @@ txn.Put("06", "val");
 txn.Commit();
 ```
 
+and transactions can contain any combination of `get`, `put`, and `delete` operations:
+
 ```c++
 ...
 txn = db.BeginTransaction();
 txn.Put("93", "val");
-txn.Delete("76");
+
+std::string data;
+txn.Get("88", &data);
+if (data == "foo")
+  txn.Delete("76");
+
 txn.Commit();
 ...
 ```
 
-# Iteration and Snapshots
+## Iteration and Snapshots
 
-The key-value store exposes an iterator that has an interface design based on
-the RocksDB iterator. The following code snippet shows how to print all
-key-value pairs in the database:
+The key-value store exposes an iterator and can operate on a snapshot of the database. The following code snippet shows how to print all key-value pairs in the database at the time the iterator is created (any modification that occur after the iterator is created will not seen).
 
 ```c++
 auto it = db.NewIterator();
@@ -192,8 +207,7 @@ while (it.Valid()) {
 }
 ```
 
-By default the `NewIterator` method will access the latest version of the
-database. A snapshot can be taken and later read by an iterator:
+By default the `NewIterator` method will access the latest version of the database. A snapshot can be taken and later read by an iterator:
 
 ```c++
 auto ss = db.GetSnapshot();
