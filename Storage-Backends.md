@@ -1,6 +1,6 @@
 # Development Backend
 
-See the [Basic Operations] page for an example.
+See the [[Basic Operations]] page for an example.
 
 # Ceph/RADOS Backend
 
