@@ -1,6 +1,6 @@
 # Basics
 
-The `zlog` library provides a high-performance, strongly consistent shared-log abstraction, and may be used directly as a basis for a distributed service or application. Additionally, the `zlog` project provides a distributed, transactional key-value store engine built on top of the log service.
+The `zlog` library provides a high-performance, strongly consistent [shared-log abstraction](#shared-log-service), and may be used directly as a basis for a distributed service or application. Additionally, the `zlog` project provides a distributed, transactional [key-value store engine](#key-value-storage-engine) built on top of the log service.
 
 The `zlog` service depends on a storage backend. Currently the project provides both a development and production backend. The development backend is an in-memory solution that is suitable for getting started with application and service development. The production backend supports the Ceph/RADOS distributed storage system, and requires additional installation steps. If you are interested in support for a different backend, check out the storage backend plugin API.
 
