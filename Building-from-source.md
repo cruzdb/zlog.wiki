@@ -9,7 +9,9 @@ git clone --recursive https://github.com/noahdesu/zlog.git
 You'll need the CMake build system, a C++ compiler that supports C++11, and a few other dependencies.
 
 ```bash
-apt-get install cmake libboost-dev libboost-system-dev libboost-program-options-dev protobuf-compiler libprotobuf-dev
+apt-get install cmake libboost-dev libboost-system-dev \
+                libboost-program-options-dev protobuf-compiler \
+                libprotobuf-dev
 ```
 
 # Configure and Build
