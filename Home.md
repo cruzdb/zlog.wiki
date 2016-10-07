@@ -2,6 +2,8 @@
 
 Check out the [[Basic Operations]] page
 
+[[Building from source]]
+
 # Issue Tracking
 
 The GitHub issue tracker is used to manage the zlog project. Issues are tagged with labels that are categorized using the following label prefixes:
