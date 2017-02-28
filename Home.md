@@ -1,8 +1,6 @@
-# Getting Started
+# Documentation
 
-Check out the [[Basic Operations]] page
-
-[[Building from source]]
+https://noahdesu.github.io/zlog/
 
 # Issue Tracking
 
